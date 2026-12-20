@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dental Phone Revenue Diagnostic — $99 — First Ring Dental</title>
+  <meta name="description" content="A paid diagnostic for independent dental practices: 27 questions, five area scores, a dollar estimate of the phone leak, and a 30-day action plan. $99, no calls.">
+  <style>
+    :root {
+      --ink: #102a2c;
+      --muted: #5c6d6a;
+      --paper: #f7f3ea;
+      --card: #fffdf8;
+      --teal: #0d5b57;
+      --teal-dark: #093e3b;
+      --accent: #df664b;
+      --line: #d8d2c4;
+      --soft: #ebe5d7;
+      --good: #1f7a5b;
+      --mid: #b77b27;
+      --bad: #b84c3a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 95% 0%, #e5efe7 0, transparent 34rem),
+        var(--paper);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    a { color: var(--teal); }
+    .wrap { width: min(980px, calc(100% - 36px)); margin: 0 auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; }
+    .brand { font: 700 22px Georgia, "Times New Roman", serif; text-decoration: none; color: var(--ink); }
+    .brand span { color: var(--accent); }
+    .top-link { color: var(--muted); font-size: 14px; font-weight: 650; text-decoration: none; border-bottom: 1px solid var(--line); }
+    .screen { padding: 24px 0 50px; }
+    .hidden { display: none !important; }
+    .eyebrow { margin: 0 0 14px; color: var(--teal); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0 0 20px; font: 700 clamp(42px, 7vw, 74px)/.98 Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
+    .lede { margin: 0 0 22px; max-width: 700px; color: var(--muted); font-size: clamp(18px, 2vw, 22px); }
+    .meta { margin: 0 0 30px; color: var(--muted); font-size: 14px; }
+    .btn {
+      display: inline-block; border: 0; border-radius: 10px; padding: 15px 24px;
+      background: var(--teal); color: #fff; font: inherit; font-weight: 750; cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { background: var(--teal-dark); }
+    .btn:disabled { opacity: .35; cursor: not-allowed; background: var(--teal); }
+    .btn-ghost { display: inline-block; border: 1px solid var(--line); border-radius: 10px; padding: 11px 16px; background: transparent; color: var(--teal); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 34px 0; }
+    .card { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    .card b { display: block; margin-bottom: 5px; font: 700 20px Georgia, serif; }
+    .card span { display: block; color: var(--muted); font-size: 14px; }
+    .start-row { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; }
+    .start-note { color: var(--muted); font-size: 13px; }
+    .fine { color: var(--muted); font-size: 13px; }
+    /* quiz */
+    .quiz-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 10px; color: var(--muted); font-size: 13px; }
+    .progress { height: 7px; border-radius: 99px; background: var(--soft); overflow: hidden; margin-bottom: 26px; }
+    .progress > div { height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+    .qpanel { border: 1px solid var(--line); border-radius: 18px; background: var(--card); padding: 30px; box-shadow: 0 12px 30px rgba(16,42,44,.05); }
+    .qcat { margin: 0 0 7px; color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .question { margin: 0 0 6px; font: 700 clamp(26px, 3.7vw, 38px)/1.18 Georgia, "Times New Roman", serif; letter-spacing: -.025em; }
+    .qhelp { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+    .options { display: grid; gap: 10px; }
+    .option {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+      border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+      background: #fff; color: var(--ink); font: inherit; cursor: pointer;
+    }
+    .option:hover { border-color: var(--teal); }
+    .option.picked { border-color: var(--teal); background: #e8f1ec; box-shadow: inset 0 0 0 1px var(--teal); }
+    .radio { flex: 0 0 auto; width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid #a9afa7; background: #fff; }
+    .option.picked .radio { border: 5px solid var(--teal); }
+    .quiz-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; }
+    .quiz-foot { margin-top: 18px; color: var(--muted); font-size: 12px; }
+    /* result */
+    .result-top { display: grid; grid-template-columns: 250px 1fr; gap: 26px; align-items: center; margin: 10px 0 26px; }
+    .score-circle { width: 230px; height: 230px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--teal) 0 var(--pct), var(--soft) var(--pct) 100%); }
+    .score-inner { width: 190px; height: 190px; border-radius: 50%; background: var(--card); display: grid; place-items: center; text-align: center; }
+    .score-big { font: 700 68px/1 Georgia, serif; letter-spacing: -.04em; }
+    .score-of { color: var(--muted); font-size: 13px; }
+    .tier { display: inline-block; margin: 6px 0 8px; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+    .tier.good { color: var(--good); background: #e1f0e6; }
+    .tier.mid { color: var(--mid); background: #f6ecd8; }
+    .tier.bad { color: var(--bad); background: #f5e1dc; }
+    .result-lede { margin: 0; color: var(--muted); font-size: 17px; }
+    .bars { display: grid; gap: 14px; margin: 22px 0 28px; }
+    .bar-row { display: grid; grid-template-columns: 180px 1fr 44px; gap: 12px; align-items: center; font-size: 14px; }
+    .bar-track { height: 11px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: var(--teal); }
+    .bar-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+    .section-title { margin: 30px 0 10px; font: 700 30px/1.2 Georgia, serif; letter-spacing: -.02em; }
+    .estimate-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .est { padding: 20px; border-radius: 14px; background: var(--teal-dark); color: #f7f4ec; }
+    .est .k { display: block; color: #b7cbc5; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+    .est .v { display: block; margin: 4px 0 2px; font-size: 27px; font-weight: 750; font-variant-numeric: tabular-nums; }
+    .est .s { display: block; color: #b7cbc5; font-size: 12px; }
+    .assumption { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
+    .moves { counter-reset: move; list-style: none; margin: 0; padding: 0; }
+    .moves li { counter-increment: move; display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 15px 0; border-top: 1px solid var(--line); }
+    .moves li::before { content: counter(move); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--teal); font-weight: 800; }
+    .moves b { display: block; }
+    .moves span { color: var(--muted); font-size: 15px; }
+    .cta-box { margin: 30px 0 12px; padding: 28px; border-radius: 18px; background: #e8f1ec; border: 1px solid #c5d8ce; }
+    .cta-box h2 { margin: 0 0 8px; font: 700 29px/1.2 Georgia, serif; }
+    .cta-box p { margin: 0 0 16px; color: var(--muted); }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .disclosure { margin: 22px 0 0; color: var(--muted); font-size: 13px; }
+    .disclosure summary { cursor: pointer; font-weight: 650; }
+    .disclosure p { margin: 8px 0 0; }
+    footer { padding: 20px 0 50px; border-top: 1px solid var(--line); margin-top: 20px; color: var(--muted); font-size: 12px; }
+    footer p { margin: 0 0 8px; }
+    @media (max-width: 700px) {
+      .cards { grid-template-columns: 1fr; }
+      .result-top { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .bar-row { grid-template-columns: 120px 1fr 40px; font-size: 13px; }
+      .estimate-grid { grid-template-columns: 1fr; }
+      .qpanel { padding: 22px; }
+      .top-link { display: none; }
+    }
+    @media print {
+      body { background: #fff; }
+      .topbar, .quiz-nav, .cta-actions, .no-print { display: none !important; }
+      .screen { padding: 0; }
+      .qpanel { box-shadow: none; }
+      .score-circle { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html">First Ring <span>Dental</span></a>
+      <a class="top-link" href="audit.html#pricing">The $495 audit →</a>
+    </header>
+
+    <main>
+      <section class="screen" id="intro">
+        <p class="eyebrow">Paid diagnostic · Independent dental practices</p>
+        <h1>Where is your phone leaking patients?</h1>
+        <p class="lede">The Dental Phone Revenue Diagnostic is 27 questions about how your practice handles the phone. You get a 0–100 score, five area scores, a dollar estimate of the leak, and a 30-day action plan.</p>
+        <p class="meta"><strong>$99 one-time</strong> · 27 questions · about 10 minutes · full report · no calls</p>
+        <div class="start-row">
+          <a class="btn" href="mailto:hello@firstringdental.com?subject=Buy%20the%20Dental%20Phone%20Revenue%20Diagnostic">Buy the diagnostic — $99 →</a>
+          <button class="btn" id="startBtn" type="button">Start the diagnostic →</button>
+        </div>
+        <p class="fine">To buy: email us and we’ll send the checkout link and access code. After payment you get the full diagnostic and report. No calls or meetings.</p>
+
+        <div class="cards" aria-label="What you get">
+          <div class="card"><b>0–100 score</b><span>Five areas: phone coverage, missed-call recovery, patient access, conversion and measurement.</span></div>
+          <div class="card"><b>Your dollar range</b><span>First-year revenue at risk, a recoverable range, and the assumptions written down.</span></div>
+          <div class="card"><b>Your 30-day plan</b><span>Three priorities for next week and a 30-day plan tied to the weakest answers.</span></div>
+        </div>
+
+        <p class="fine">This is a self-assessment, not a clinical or financial audit. It is not a validated psychometric instrument. Use it as a starting point for looking at your own call data. The $495 Missed-Call Leak Audit is the deeper, data-based option.</p>
+      </section>
+
+      <section class="screen hidden" id="quiz" aria-live="polite">
+        <div class="quiz-head">
+          <span id="progressLabel">Question 1 of 27</span>
+          <span>Dental Phone Revenue Diagnostic</span>
+        </div>
+        <div class="progress"><div id="progressFill"></div></div>
+        <div class="qpanel">
+          <p class="qcat" id="qcat">Context</p>
+          <h2 class="question" id="question"></h2>
+          <p class="qhelp" id="qhelp"></p>
+          <div class="options" id="options"></div>
+          <div class="quiz-nav">
+            <button class="btn-ghost" id="backBtn" type="button">← Back</button>
+            <button class="btn" id="nextBtn" type="button">Continue →</button>
+          </div>
+          <p class="quiz-foot" id="qfoot">Your answers stay in this browser only.</p>
+        </div>
+      </section>
+
+      <section class="screen hidden" id="result">
+        <p class="eyebrow">Your Dental Phone Revenue Diagnostic</p>
+        <div class="result-top">
+          <div class="score-circle" id="scoreCircle">
+            <div class="score-inner">
+              <div><div class="score-big" id="scoreBig">0</div><div class="score-of">out of 100</div></div>
+            </div>
+          </div>
+          <div>
+            <span class="tier bad" id="tierBadge">Unknown</span>
+            <p class="result-lede" id="resultLede"></p>
+          </div>
+        </div>
+
+        <section aria-labelledby="areas-heading">
+          <h2 class="section-title" id="areas-heading">Where your phone leaks</h2>
+          <div class="bars" id="bars"></div>
+        </section>
+
+        <section aria-labelledby="estimate-heading">
+          <h2 class="section-title" id="estimate-heading">What your answers imply</h2>
+          <div class="estimate-grid" id="estimateGrid"></div>
+          <p class="assumption" id="assumptionNote"></p>
+        </section>
+
+        <section aria-labelledby="moves-heading">
+          <h2 class="section-title" id="moves-heading">Three moves for the next 7 days</h2>
+          <ol class="moves" id="moves"></ol>
+        </section>
+
+        <section aria-labelledby="plan-heading">
+          <h2 class="section-title" id="plan-heading">Your next 30 days</h2>
+          <ol class="moves" id="plan30"></ol>
+        </section>
+
+        <div class="cta-box">
+          <h2>Want a defensible number?</h2>
+          <p>This report is based on your own answers. The $495 Missed-Call Leak Audit uses 30–60 days of your actual call counts — with the assumptions written down — and returns a report and a written walkthrough by email.</p>
+          <div class="cta-actions">
+            <a class="btn" id="emailResult" href="#">Email my result &amp; ask about the audit →</a>
+            <button class="btn-ghost" id="copyResult" type="button">Copy my summary</button>
+            <button class="btn-ghost" id="printResult" type="button">Print / Save PDF</button>
+            <button class="btn-ghost" id="restartBtn" type="button">Start over</button>
+          </div>
+        </div>
+
+        <details class="disclosure">
+          <summary>How this score is calculated</summary>
+          <p>Twenty-three questions are scored 0–3 on the basis of how the phone is actually handled. The overall score is the sum divided by 69. Four questions set the context. The five areas are: Phone coverage (5 questions), Missed-call recovery (5), Patient access (4), New-patient conversion (5), Visibility (4). They are a practical checklist, not an industry-standard benchmark.</p>
+          <p>The dollar figure uses your rough numbers: calls per week × 4.33, the missed-call share you selected, the new-patient share you selected, an assumption that 30% of new-patient inquiries would book if answered, and your first-year value. It is an estimate, not a promise of revenue recovery. Where you answered “I don’t know”, a labelled assumption is used.</p>
+          <p>Nothing you click here is sent to a server. The result may be emailed to you only if you choose the email button; that opens your own email app.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>First Ring Dental</strong> · Missed-Call Leak Audit · Austin, Texas.</p>
+      <p>This is a working prototype. Contact details must be confirmed before use. Not legal, financial, or medical advice.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var CATS = {
+        coverage: 'Phone coverage',
+        recovery: 'Missed-call recovery',
+        access: 'Patient access',
+        conversion: 'New-patient conversion',
+        visibility: 'Visibility'
+      };
+
+      var QUESTIONS = [
+        { id: 'c1', kind: 'context', cat: 'Your numbers', q: 'How many calls does your practice get in a typical week?', help: 'A rough number is enough.' , options: [
+          { label: 'Under 50', value: 30 }, { label: '50–100', value: 75 }, { label: '100–200', value: 150 }, { label: '200+', value: 250 }
+        ]},
+        { id: 'c2', kind: 'context', cat: 'Your numbers', q: 'Roughly what share of calls goes unanswered?', help: 'If you do not know, choose the “I don’t know” option — we will use 25% and flag it.' , options: [
+          { label: 'Under 10%', value: 5 }, { label: '10–20%', value: 15 }, { label: '20–35%', value: 27.5 }, { label: '35% or more', value: 40 }, { label: 'I don’t know', value: 25, assumed: true }
+        ]},
+        { id: 'c3', kind: 'context', cat: 'Your numbers', q: 'What is a new patient worth in the first year?', help: 'Average first-year production or revenue. A range is fine.' , options: [
+          { label: 'Under $600', value: 500 }, { label: '$600–$999', value: 800 }, { label: '$1,000–$1,499', value: 1250 }, { label: '$1,500+', value: 1750 }, { label: 'I don’t know', value: 1000, assumed: true }
+        ]},
+        { id: 'c4', kind: 'context', cat: 'Your numbers', q: 'What share of your missed calls are new-patient inquiries?', help: 'Your front desk may have a rough sense of this.' , options: [
+          { label: 'Under 25%', value: 20 }, { label: '25–50%', value: 40 }, { label: '50–75%', value: 60 }, { label: '75%+', value: 80 }, { label: 'I don’t know', value: 50, assumed: true }
+        ]},
+
+        { id: 'q1', kind: 'score', cat: 'coverage', q: 'When the front desk is with a patient, what happens to a ringing phone?', help: '', options: [
+          { label: 'Another team member answers it', s: 3 }, { label: 'Someone breaks away from a patient to answer', s: 1 }, { label: 'It goes to voicemail', s: 0 }, { label: 'It rings out', s: 0 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'Name a backup phone owner for peak hours — or route overflow to a service.' },
+        { id: 'q2', kind: 'score', cat: 'coverage', q: 'What happens to calls after your office closes?', help: '', options: [
+          { label: 'A clear message with a next step (booking link or callback time)', s: 3 }, { label: 'An answering service takes a message', s: 2 }, { label: 'Generic voicemail', s: 0 }, { label: 'The phone rings out', s: 0 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'Record a 20-second after-hours message that gives one next step — a booking link or a callback time.' },
+        { id: 'q3', kind: 'score', cat: 'coverage', q: 'How many rings before the phone goes to voicemail?', help: '', options: [
+          { label: '1–3', s: 3 }, { label: '4–5', s: 2 }, { label: '6 or more', s: 1 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'Cut the ring count: after four rings, many callers have already dialled the next office.' },
+
+        { id: 'q4', kind: 'score', cat: 'recovery', q: 'When a call is missed, how fast does someone call back?', help: '', options: [
+          { label: 'Within 15 minutes', s: 3 }, { label: 'Within an hour', s: 2 }, { label: 'Same day', s: 1 }, { label: 'Next day or later', s: 0 }, { label: 'There is no rule', s: 0 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'Set a 10-minute callback rule: the person who sees the missed call owns it.' },
+        { id: 'q5', kind: 'score', cat: 'access', q: 'Can a new patient book online?', help: '', options: [
+          { label: 'Yes — an online scheduler', s: 3 }, { label: 'Only by contact form or email', s: 1 }, { label: 'No', s: 0 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'Add a “Book online” button to your header, footer, and after-hours message.' },
+        { id: 'q6', kind: 'score', cat: 'access', q: 'Can patients text the practice?', help: '', options: [
+          { label: 'Yes — two-way texting', s: 3 }, { label: 'One-way reminders only', s: 1 }, { label: 'No', s: 0 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'Enable two-way texting if your phone system already offers it.' },
+        { id: 'q7', kind: 'score', cat: 'visibility', q: 'Do you know your missed-call rate for the last 30 days?', help: '', options: [
+          { label: 'Yes — I have seen the report', s: 3 }, { label: 'I have a rough estimate', s: 1 }, { label: 'No', s: 0 }
+        ], fix: 'Export a 30-day call report. Count inbound, missed, and after-hours calls before changing anything.' },
+        { id: 'q8', kind: 'score', cat: 'visibility', q: 'Does anyone review missed calls to see whether they became appointments?', help: '', options: [
+          { label: 'Yes — weekly', s: 3 }, { label: 'Occasionally', s: 1 }, { label: 'No', s: 0 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'Start a missed-call log — date, time, new patient?, booked? — and review it for 10 minutes each week.' },
+        { id: 'q9', kind: 'score', cat: 'recovery', q: 'When a new patient calls, is there a consistent script?', help: '', options: [
+          { label: 'Yes — and we train on it', s: 3 }, { label: 'There is an informal approach', s: 1 }, { label: 'No', s: 0 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'Use a four-line script: name, problem, next available appointment, one closing question.' },
+        { id: 'q10', kind: 'score', cat: 'recovery', q: 'Who is responsible for calling back missed calls?', help: '', options: [
+          { label: 'A named person or a clear rule', s: 3 }, { label: 'Whoever has time', s: 1 }, { label: 'No one', s: 0 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'Give one person the daily missed-call clean-up — and a five-minute check before close.' },
+
+        { id: 'q11', kind: 'score', cat: 'coverage', q: 'Is one person accountable for answering the phones during peak hours?', help: '', options: [
+          { label: 'Yes — a named role', s: 3 }, { label: 'Whoever is free', s: 1 }, { label: 'No', s: 0 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'Put a name on peak-hour phone coverage — a role, not a hope.' },
+        { id: 'q12', kind: 'score', cat: 'coverage', q: 'Can calls overflow to a second line, service, or teammate when the front desk is busy?', help: '', options: [
+          { label: 'Yes — automatic overflow', s: 3 }, { label: 'We transfer manually', s: 1 }, { label: 'No', s: 0 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'Turn on call overflow to a second line or service for peak times.' },
+
+        { id: 'q13', kind: 'score', cat: 'recovery', q: 'Is there a written missed-call follow-up process?', help: '', options: [
+          { label: 'Yes — written and used', s: 3 }, { label: 'Informal only', s: 1 }, { label: 'No', s: 0 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'Write a one-page missed-call rule and pin it to the front desk.' },
+        { id: 'q14', kind: 'score', cat: 'recovery', q: 'Do you send a text or email after a missed call?', help: '', options: [
+          { label: 'Yes — within minutes', s: 3 }, { label: 'Sometimes', s: 1 }, { label: 'No', s: 0 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'If your phone system allows it, turn on automatic text-back: “Sorry we missed you — reply with a good time or book here.”' },
+
+        { id: 'q15', kind: 'score', cat: 'access', q: 'Is your phone number visible at the top of your website on a phone screen?', help: '', options: [
+          { label: 'Yes — header or tap-to-call', s: 3 }, { label: 'Footer only', s: 1 }, { label: 'No / not sure', s: 0 }
+        ], fix: 'Put a tap-to-call button at the top of every mobile page.' },
+        { id: 'q16', kind: 'score', cat: 'access', q: 'Does your website have a clear new-patient page with one next step?', help: '', options: [
+          { label: 'Yes', s: 3 }, { label: 'Some information', s: 1 }, { label: 'No', s: 0 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'Give new patients one page with one next step — book, call, or request a callback.' },
+
+        { id: 'q17', kind: 'score', cat: 'conversion', q: 'When a new patient calls, does the team ask for their name and main concern early?', help: '', options: [
+          { label: 'Always', s: 3 }, { label: 'Sometimes', s: 1 }, { label: 'Rarely', s: 0 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'Open new-patient calls with: “May I start with your name and what is bothering you?”' },
+        { id: 'q18', kind: 'score', cat: 'conversion', q: 'Does the team offer a specific appointment time on the first call?', help: '', options: [
+          { label: 'Yes — two specific options', s: 3 }, { label: 'They ask the caller to call back', s: 1 }, { label: 'No', s: 0 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'Offer two specific appointment times before the caller asks.' },
+        { id: 'q19', kind: 'score', cat: 'conversion', q: 'Does the team ask for the appointment before the call ends?', help: '', options: [
+          { label: 'Yes — always', s: 3 }, { label: 'Sometimes', s: 1 }, { label: 'No', s: 0 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'Ask for the appointment before the call ends: “Does Tuesday at 9 or Thursday at 2 work better?”' },
+        { id: 'q20', kind: 'score', cat: 'conversion', q: 'Do you have a consistent answer to “How much does it cost?”', help: '', options: [
+          { label: 'Yes — a written range and next step', s: 3 }, { label: 'The team answers informally', s: 1 }, { label: 'No', s: 0 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'Write a short price answer: a range, what is included, and the next step.' },
+        { id: 'q21', kind: 'score', cat: 'conversion', q: 'Do you follow up when a new-patient caller does not book?', help: '', options: [
+          { label: 'Yes — within 48 hours', s: 3 }, { label: 'Sometimes', s: 1 }, { label: 'No', s: 0 }, { label: 'I don’t know', s: 0 }
+        ], fix: 'Add a 48-hour follow-up for every new-patient call that did not book.' },
+
+        { id: 'q22', kind: 'score', cat: 'visibility', q: 'Do you know how many new patients booked from phone calls last month?', help: '', options: [
+          { label: 'Yes — an exact count', s: 3 }, { label: 'A rough estimate', s: 1 }, { label: 'No', s: 0 }
+        ], fix: 'Add one question to your new-patient form: “How did you first contact us — phone, website, or referral?”' },
+        { id: 'q23', kind: 'score', cat: 'visibility', q: 'Do you review any phone performance number every month?', help: '', options: [
+          { label: 'Yes — monthly', s: 3 }, { label: 'Sometimes', s: 1 }, { label: 'No', s: 0 }
+        ], fix: 'Review four numbers every month: calls in, missed %, time to callback, calls booked.' }
+      ];
+
+      var STORAGE = 'firstring-phone-diagnostic-v1';
+      var state = { index: 0, answers: {} };
+      try {
+        var saved = JSON.parse(localStorage.getItem(STORAGE) || 'null');
+        if (saved && saved.answers) state = saved;
+      } catch (e) {}
+
+      function $(id) { return document.getElementById(id); }
+      function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+      function money(n) { return '$' + fmt(n); }
+
+      function show(id) {
+        ['intro', 'quiz', 'result'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); });
+        window.scrollTo(0, 0);
+      }
+
+      function save() {
+        try { localStorage.setItem(STORAGE, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function startQuiz() {
+        show('quiz');
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        var q = QUESTIONS[state.index];
+        $('progressLabel').textContent = 'Question ' + (state.index + 1) + ' of ' + QUESTIONS.length;
+        $('progressFill').style.width = ((state.index) / QUESTIONS.length * 100) + '%';
+        $('qcat').textContent = q.kind === 'context' ? 'Your numbers' : CATS[q.cat];
+        $('question').textContent = q.q;
+        $('qhelp').textContent = q.help || 'Choose the answer that is closest to a normal week.';
+        var box = $('options');
+        box.innerHTML = '';
+        q.options.forEach(function (op, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'option' + (state.answers[q.id] === i ? ' picked' : '');
+          b.innerHTML = '<span class="radio" aria-hidden="true"></span><span>' + op.label + '</span>';
+          b.addEventListener('click', function () {
+            state.answers[q.id] = i;
+            save();
+            [].forEach.call(box.children, function (el) { el.classList.remove('picked'); });
+            b.classList.add('picked');
+            $('nextBtn').disabled = false;
+          });
+          box.appendChild(b);
+        });
+        $('nextBtn').disabled = state.answers[q.id] === undefined;
+        $('nextBtn').textContent = state.index === QUESTIONS.length - 1 ? 'See my score →' : 'Continue →';
+        $('backBtn').disabled = state.index === 0;
+      }
+
+      function next() {
+        if (state.answers[QUESTIONS[state.index].id] === undefined) return;
+        if (state.index < QUESTIONS.length - 1) {
+          state.index++;
+          save();
+          renderQuestion();
+        } else {
+          renderResult();
+        }
+      }
+
+      function prev() {
+        if (state.index > 0) {
+          state.index--;
+          renderQuestion();
+        } else {
+          show('intro');
+        }
+      }
+
+      function getContext() {
+        function val(id) {
+          var q = QUESTIONS.filter(function (x) { return x.id === id; })[0];
+          var i = state.answers[id];
+          return i === undefined ? null : q.options[i].value;
+        }
+        return { callsWeek: val('c1'), missRate: val('c2'), value: val('c3'), newShare: val('c4') };
+      }
+
+      function computeScore() {
+        var total = 0, max = 0, catSums = {}, catMax = {};
+        QUESTIONS.forEach(function (q) {
+          if (q.kind !== 'score') return;
+          var i = state.answers[q.id];
+          var s = i === undefined ? 0 : q.options[i].s;
+          total += s; max += 3;
+          catSums[q.cat] = (catSums[q.cat] || 0) + s;
+          catMax[q.cat] = (catMax[q.cat] || 0) + 3;
+        });
+        var pct = max ? Math.round(total / max * 100) : 0;
+        var cats = Object.keys(CATS).map(function (c) {
+          return { key: c, label: CATS[c], pct: catMax[c] ? Math.round(catSums[c] / catMax[c] * 100) : 0 };
+        });
+        return { total: total, max: max, pct: pct, cats: cats };
+      }
+
+      function tier(pct) {
+        if (pct >= 80) return { name: 'Solid — keep measuring', cls: 'good', copy: 'Your answers point to a well-covered phone process. The next step is to verify it with 30 days of real call data.' };
+        if (pct >= 60) return { name: 'Leaking — fixable', cls: 'mid', copy: 'You have the basics, but at least one part of the phone flow is leaving revenue on the table. A few simple rules could close the gap.' };
+        if (pct >= 40) return { name: 'At risk', cls: 'bad', copy: 'Several parts of your phone flow are working against you. The good news: most of the fixes below cost little or nothing.' };
+        return { name: 'Critical leak', cls: 'bad', copy: 'Your phone process is likely losing new-patient calls at several points. Start with the three moves below — then get the full picture from your own call data.' };
+      }
+
+      function renderResult() {
+        var r = computeScore();
+        $('areas-heading').textContent = r.pct >= 80 ? 'Your score at a glance' : 'Where your phone leaks';
+        $('moves-heading').textContent = r.pct >= 80 ? 'Protect the score: three moves' : 'Three moves for the next 7 days';
+        $('scoreBig').textContent = r.pct;
+        $('scoreCircle').style.setProperty('--pct', r.pct + '%');
+        $('scoreCircle').style.background = 'conic-gradient(var(--teal) 0 ' + r.pct + '%, var(--soft) ' + r.pct + '% 100%)';
+        var t = tier(r.pct);
+        $('tierBadge').textContent = t.name;
+        $('tierBadge').className = 'tier ' + t.cls;
+        $('resultLede').textContent = t.copy;
+
+        $('bars').innerHTML = r.cats.map(function (c) {
+          return '<div class="bar-row"><span>' + c.label + '</span><div class="bar-track"><div class="bar-fill" style="width:' + c.pct + '%"></div></div><span class="bar-num">' + c.pct + '</span></div>';
+        }).join('');
+
+        var ctx = getContext();
+        var callsMonth = ctx.callsWeek * 4.33;
+        var missed = callsMonth * ctx.missRate / 100;
+        var newMissed = missed * ctx.newShare / 100;
+        var low = newMissed * 0.2 * ctx.value;
+        var mid = newMissed * 0.3 * ctx.value;
+        var high = newMissed * 0.4 * ctx.value;
+        var recovered = mid * 0.3;
+        $('estimateGrid').innerHTML =
+          '<div class="est"><span class="k">First-year revenue at risk / month</span><span class="v">' + money(mid) + '</span><span class="s">range ' + money(low) + '–' + money(high) + '</span></div>' +
+          '<div class="est"><span class="k">Missed calls / month</span><span class="v">' + fmt(missed) + '</span><span class="s">' + fmt(callsMonth) + ' calls in · ' + ctx.missRate + '% missed</span></div>' +
+          '<div class="est"><span class="k">Recoverable / month</span><span class="v">' + money(recovered) + '</span><span class="s">if 30% of the leak is recovered</span></div>';
+
+        var hasAssumption = QUESTIONS.some(function (q) {
+          if (q.kind !== 'context') return false;
+          var i = state.answers[q.id];
+          return i !== undefined && q.options[i].assumed;
+        });
+        $('assumptionNote').textContent = 'Central estimate uses a 30% would-book rate and 30% recovery. ' +
+          (hasAssumption ? 'Where you answered “I don’t know”, a labelled default was used (25% missed, $1,000 value, 50% new-patient share). ' : '') +
+          'These are assumptions, not a forecast. Use your own call report for a defensible number.';
+
+        var lowest = r.cats.slice().sort(function (a, b) { return a.pct - b.pct; });
+        var moves = [];
+        lowest.forEach(function (c) {
+          if (moves.length >= 3) return;
+          var qs = QUESTIONS.filter(function (q) { return q.kind === 'score' && q.cat === c.key; })
+            .map(function (q) { var i = state.answers[q.id]; return { q: q, s: i === undefined ? 0 : q.options[i].s }; })
+            .sort(function (a, b) { return a.s - b.s; });
+          if (qs.length) moves.push({ title: c.label + ' (' + c.pct + '%)', text: qs[0].q.fix });
+        });
+        $('moves').innerHTML = moves.map(function (m) {
+          return '<li><div><b>' + m.title + ' — ' + m.text + '</b></div></li>';
+        }).join('');
+
+        var plan = [
+          { title: 'Days 1–7 — act', text: 'Do the three moves above. Do not add software yet.' },
+          { title: 'Days 8–14 — measure', text: 'Pull one 30-day call report and write down four numbers: calls in, missed %, time to callback, calls booked.' },
+          { title: 'Days 15–30 — review', text: 'Review those four numbers for 10 minutes each week and keep only the changes that move them.' }
+        ];
+        $('plan30').innerHTML = plan.map(function (p) {
+          return '<li><div><b>' + p.title + ' — ' + p.text + '</b></div></li>';
+        }).join('');
+
+        buildEmailLink(r);
+        show('result');
+      }
+
+      var lastSummary = '';
+
+      function summary(r) {
+        var lines = [
+          'My Dental Phone Revenue Diagnostic: ' + r.pct + '/100',
+          '',
+          'Areas: ' + r.cats.map(function (c) { return c.label + ' ' + c.pct + '%'; }).join(' · '),
+          '',
+          'I would like to ask about the $495 Missed-Call Leak Audit.',
+          '',
+          '(Answers from the First Ring Dental Dental Phone Revenue Diagnostic.)'
+        ];
+        return lines.join('\n');
+      }
+
+      function buildEmailLink(r) {
+        lastSummary = summary(r);
+        var subj = 'My Dental Phone Revenue Diagnostic: ' + r.pct + '/100';
+        $('emailResult').href = 'mailto:hello@firstringdental.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(lastSummary);
+      }
+
+      $('startBtn').addEventListener('click', function () { state.index = 0; state.answers = {}; save(); startQuiz(); });
+      $('nextBtn').addEventListener('click', next);
+      $('backBtn').addEventListener('click', prev);
+      $('printResult').addEventListener('click', function () { window.print(); });
+      $('copyResult').addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastSummary).then(function () {
+            $('copyResult').textContent = 'Copied';
+            setTimeout(function () { $('copyResult').textContent = 'Copy my summary'; }, 1400);
+          }).catch(function () { alert('Copy failed — select and copy the text manually.'); });
+        } else { alert('Copy is not available in this browser.'); }
+      });
+      $('restartBtn').addEventListener('click', function () {
+        if (confirm('Clear your answers and start over?')) { state.index = 0; state.answers = {}; save(); show('intro'); }
+      });
+
+      // If a visitor reloads, resume mid-quiz or show a completed result.
+      if (Object.keys(state.answers).length > 0) {
+        if (QUESTIONS.every(function (q) { return state.answers[q.id] !== undefined; })) {
+          renderResult();
+        } else {
+          startQuiz();
+        }
+      }
+    }());
+  </script>
+</body>
+</html>
