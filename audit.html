@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>First Ring Dental — Find the revenue in your missed calls</title>
+  <meta name="description" content="A fixed-fee Missed-Call Leak Audit for independent Austin dental practices. Seven days. $495. No new software.">
+  <style>
+    :root {
+      --ink: #102a2c;
+      --muted: #5c6d6a;
+      --paper: #f7f3ea;
+      --card: #fffdf8;
+      --teal: #0d5b57;
+      --teal-dark: #093e3b;
+      --accent: #df664b;
+      --line: #d8d2c4;
+      --soft: #ebe5d7;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    a { color: var(--teal); }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; }
+    .brand { font: 700 25px Georgia, "Times New Roman", serif; letter-spacing: -.3px; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; align-items: center; gap: 22px; font-size: 14px; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    nav a:hover { color: var(--teal); }
+    .nav-cta { padding: 10px 16px; border-radius: 9px; background: var(--teal); color: #fff !important; }
+    .hero { padding: 68px 0 58px; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; align-items: center; }
+    .eyebrow { margin: 0 0 14px; color: var(--teal); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0 0 22px; font: 700 clamp(48px, 7vw, 88px)/.98 Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
+    .lede { margin: 0 0 28px; max-width: 640px; color: var(--muted); font-size: clamp(19px, 2vw, 23px); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .btn { display: inline-block; padding: 15px 22px; border-radius: 10px; background: var(--teal); color: #fff; font-weight: 750; text-decoration: none; }
+    .btn:hover { background: var(--teal-dark); }
+    .btn-ghost { display: inline-block; padding: 14px 20px; border: 1px solid var(--line); border-radius: 10px; color: var(--teal); font-weight: 700; text-decoration: none; background: transparent; }
+    .fine { margin: 18px 0 0; color: var(--muted); font-size: 14px; }
+    .phone-art { aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; }
+    .phone-art-inner { text-align: center; padding: 24px; }
+    .ring { font: 700 clamp(60px, 9vw, 112px)/1 Georgia, serif; letter-spacing: -.04em; color: var(--teal); }
+    .ring small { display: block; margin-top: 10px; font: 600 12px/1.5 -apple-system, Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .stat { padding: 26px 24px; border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: 0; }
+    .stat strong { display: block; font: 700 clamp(30px, 4vw, 48px)/1.1 Georgia, serif; letter-spacing: -.03em; color: var(--teal); }
+    .stat span { display: block; margin-top: 7px; color: var(--muted); font-size: 14px; }
+    section.block { padding: 84px 0; }
+    section.block h2 { margin: 0 0 12px; max-width: 850px; font: 700 clamp(34px, 4.5vw, 54px)/1.07 Georgia, "Times New Roman", serif; letter-spacing: -.03em; }
+    .kicker { margin: 0 0 18px; color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .block-lede { margin: 0 0 40px; max-width: 680px; color: var(--muted); font-size: 20px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+    .card .n { color: var(--accent); font: 700 16px Georgia, serif; }
+    .card h3 { margin: 8px 0 8px; font: 700 23px/1.25 Georgia, serif; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .two-col { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: start; }
+    .what-list { list-style: none; margin: 0; padding: 0; }
+    .what-list li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .what-list li:last-child { border-bottom: 1px solid var(--line); }
+    .what-list .num { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--teal); font-weight: 800; font-size: 14px; }
+    .what-list b { display: block; }
+    .what-list span.desc { color: var(--muted); font-size: 15px; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
+    .step { padding: 24px; border-top: 2px solid var(--teal); background: var(--card); }
+    .step::before { counter-increment: step; content: "0" counter(step); display: block; color: var(--accent); font: 700 28px Georgia, serif; }
+    .step h3 { margin: 8px 0 5px; font-size: 19px; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; }
+    .offer-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 46px; align-items: start; }
+    .offer-card { padding: 36px; border-radius: 20px; color: #f7f4ec; background: radial-gradient(circle at 95% 0%, #1a6d65, transparent 55%), var(--teal-dark); }
+    .offer-card .eyebrow { color: #a8d8c8; }
+    .price { margin: 0 0 4px; font: 700 70px/1 Georgia, serif; letter-spacing: -.04em; }
+    .price-sub { margin-bottom: 22px; color: #bbd1cb; }
+    .offer-card ul { list-style: none; margin: 0 0 24px; padding: 0; }
+    .offer-card li { padding: 8px 0 8px 25px; border-top: 1px solid rgba(255,255,255,.16); position: relative; font-size: 15px; }
+    .offer-card li::before { content: "✓"; position: absolute; left: 0; color: #94d6bf; }
+    .offer-card .btn { background: #f4eedf; color: var(--teal-dark); }
+    .offer-card .fine { color: #b7cbc5; }
+    .notfor { margin-top: 30px; padding: 22px 24px; border-radius: 14px; background: var(--soft); }
+    .notfor h3 { margin: 0 0 7px; font: 700 20px Georgia, serif; }
+    .notfor p { margin: 0; color: var(--muted); font-size: 15px; }
+    .faq { border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+    summary { cursor: pointer; font-weight: 700; font-size: 19px; }
+    details p { margin: 12px 0 0; color: var(--muted); max-width: 800px; }
+    .final { padding: 78px 0 92px; text-align: center; }
+    .final h2 { margin: 0 auto 16px; max-width: 780px; font: 700 clamp(38px, 5vw, 62px)/1.04 Georgia, serif; letter-spacing: -.03em; }
+    .final p { max-width: 590px; margin: 0 auto 26px; color: var(--muted); font-size: 19px; }
+    footer { padding: 28px 0 54px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    footer p { margin: 0 0 9px; }
+    @media (max-width: 850px) {
+      .hero-grid, .two-col, .offer-wrap { grid-template-columns: 1fr; }
+      .phone-art { max-width: 300px; margin: 0 auto; }
+      .cards, .steps { grid-template-columns: 1fr 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: 0; border-bottom: 1px solid var(--line); }
+      .stat:last-child { border-bottom: 0; }
+      nav a:not(.nav-cta) { display: none; }
+    }
+    @media (max-width: 520px) { .cards, .steps { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">First Ring <span>Dental</span></div>
+      <nav aria-label="Main navigation">
+        <a href="#how">How it works</a>
+        <a href="#audit">What you get</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="mailto:hello@firstringdental.com?subject=Missed-Call%20Audit">Request the audit</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">For independent dental practices · Austin, TX</p>
+            <h1>Your phone is leaking new patients.</h1>
+            <p class="lede">We find the missed-call revenue hiding in your own phone data — in seven days, without changing your software.</p>
+            <div class="cta-row">
+              <a class="btn" href="mailto:hello@firstringdental.com?subject=Missed-Call%20Audit">Request the $495 audit →</a>
+              <a class="btn-ghost" href="calculator.html">Run the free calculator</a>
+            </div>
+            <p class="fine">Fixed fee · 7 days · No new CRM · No patient data required</p>
+          </div>
+          <div class="phone-art" aria-hidden="true">
+            <div class="phone-art-inner">
+              <div class="ring">ring<small>then, silence.</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Market context">
+        <div class="stat"><strong>135,665</strong><span>dental practices in the U.S. (ADA · Census 2023)</span></div>
+        <div class="stat"><strong>$850–$1,300</strong><span>estimated first-year value of a new patient (Dental Economics, 2026: vendor estimate)</span></div>
+        <div class="stat"><strong>42%</strong><span>of surveyed U.S. SMB owners estimate missed calls cost them $500+/month (Vida, 2025)</span></div>
+      </section>
+
+      <section class="block">
+        <p class="kicker">The quiet leak</p>
+        <h2>The call you didn’t hear was a patient ready to book.</h2>
+        <p class="block-lede">It rarely looks like a problem in the monthly report. It looks like a busy Tuesday, a lunch break, a voicemail nobody had time to return.</p>
+        <div class="cards">
+          <div class="card"><div class="n">12:10 PM</div><h3>The front desk is with a patient.</h3><p>The phone rings four times. Someone with a toothache calls the next office on the list.</p></div>
+          <div class="card"><div class="n">6:40 PM</div><h3>You’re already closed.</h3><p>The call goes to voicemail. Nobody calls back until the morning; by then, it’s someone else’s patient.</p></div>
+          <div class="card"><div class="n">next week</div><h3>It never shows up in your reports.</h3><p>No appointment, no chart, no clue. That is why the leak stays hidden year after year.</p></div>
+        </div>
+      </section>
+
+      <section class="block" id="audit">
+        <div class="two-col">
+          <div>
+            <p class="kicker">The Missed-Call Leak Audit</p>
+            <h2>What you get in seven days.</h2>
+            <p class="block-lede">One fixed fee. One short email. One clear answer: where the calls go and what to fix first.</p>
+          </div>
+          <ol class="what-list">
+            <li><span class="num">1</span><span><b>A short email brief.</b><span class="desc">Three questions: your hours, your call volume, and the one moment when the phone wins.</span></span></li>
+            <li><span class="num">2</span><span><b>Leak estimate from your numbers.</b><span class="desc">Missed calls → new-patient inquiries → first-year revenue. Conservative, base, and upper scenarios — assumptions written down.</span></span></li>
+            <li><span class="num">3</span><span><b>A one-page scorecard.</b><span class="desc">Lunch, peak hours, after close, weekends, busy lines. Where the leak is and what one call is worth.</span></span></li>
+            <li><span class="num">4</span><span><b>Five fixes for the next 7 days.</b><span class="desc">No new software. Scripts, routing, voicemail, a callback rule — things your team can actually do.</span></span></li>
+            <li><span class="num">5</span><span><b>A written walkthrough.</b><span class="desc">A plain-English readout of the numbers and the plan. Ask follow-up questions by email.</span></span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="block" id="how">
+        <p class="kicker">How it works</p>
+        <h2>Four steps. No new software.</h2>
+        <div class="steps">
+          <div class="step"><h3>A short email</h3><p>We confirm the fit and what data you have.</p></div>
+          <div class="step"><h3>You send the counts</h3><p>Calls, missed calls, hours. Aggregate numbers only — no patient records.</p></div>
+          <div class="step"><h3>We do the audit</h3><p>Leak estimate, scorecard, and a short list of fixes.</p></div>
+          <div class="step"><h3>You get the plan</h3><p>A written walkthrough within seven days of receiving your numbers.</p></div>
+        </div>
+      </section>
+
+      <section class="block" id="pricing">
+        <div class="offer-wrap">
+          <div class="offer-card">
+            <p class="eyebrow">Fixed-fee audit</p>
+            <div class="price">$495</div>
+            <p class="price-sub">one time · delivery in 5–7 business days</p>
+            <ul>
+              <li>Written brief, report and follow-up by email</li>
+              <li>Review of your public touchpoints and call counts</li>
+              <li>Leak estimate with explicit assumptions</li>
+              <li>One-page scorecard and five 7-day fixes</li>
+              <li>Plain English. No software subscription.</li>
+            </ul>
+            <a class="btn" href="mailto:hello@firstringdental.com?subject=Missed-Call%20Audit">Request the audit →</a>
+            <p class="fine">If the audit finds no actionable fixes, I’ll tell you. No upsell required.</p>
+          </div>
+          <div>
+            <p class="kicker">Why $495?</p>
+            <h2>One new patient covers it.</h2>
+            <p class="block-lede">At an estimated first-year value of $1,000, a single recovered patient more than covers the audit. If your average case is bigger, the break-even comes sooner.</p>
+            <div class="notfor">
+              <h3>Who this is for</h3>
+              <p>Independent general, family, or cosmetic dental practices in Austin with 1–2 locations and about 300–500 calls a month. Owner-dentist or office manager ready to look at the numbers.</p>
+            </div>
+            <div class="notfor">
+              <h3>Who this is not for</h3>
+              <p>Multi-location DSOs, practices already answering every call within a minute, or anyone looking for a guaranteed number of new patients.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="faq">
+        <p class="kicker">Fair questions</p>
+        <h2>Before you reply.</h2>
+        <div class="faq">
+          <details><summary>Is this a software subscription?</summary><p>No. The audit is a one-time fixed-fee engagement. It may recommend changes to how your team handles the phone; it does not require you to buy any software from me.</p></details>
+          <details><summary>Do you need patient data?</summary><p>No. I need aggregate counts: how many calls came in, how many were missed, and when. No names, no charts, no protected health information.</p></details>
+          <details><summary>Do we need a phone call or a meeting?</summary><p>No. The whole audit runs over email: a short written brief, the report, and a written walkthrough with room for follow-up questions. If you prefer, your answers can be as short as three numbers.</p></details>
+          <details><summary>What if we already have an answering service?</summary><p>Good. Then the audit can check the handoff from the answering service to your schedule — often that is where the quiet leak sits.</p></details>
+          <details><summary>What if the answer is “we don’t miss calls”?</summary><p>Then the audit will say that too. The file is short and honest. The fee still covers the work.</p></details>
+          <details><summary>How do you estimate my numbers?</summary><p>I use the call counts you provide, your new-patient share, and an explicit assumption about how many inquiries would book if someone answered. Every assumption is written down so you can challenge it.</p></details>
+          <details><summary>What happens after the audit?</summary><p>You get a plan your team can implement, or you can ask me to help install the fixes. That second step is optional and quoted separately.</p></details>
+        </div>
+      </section>
+
+      <section class="final">
+        <p class="kicker">One number first</p>
+        <h2>Find out what the phone is costing you.</h2>
+        <p>Reply with your weekly call count and your best guess at the missed-call rate. I’ll tell you if a one-page audit makes sense.</p>
+        <a class="btn" href="mailto:hello@firstringdental.com?subject=Missed-Call%20Audit">hello@firstringdental.com →</a>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>First Ring Dental</strong> · Missed-Call Leak Audit · Austin, Texas.</p>
+      <p>Not legal, financial, or medical advice. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+      <p>Sources: ADA Health Policy Institute (U.S. Census Bureau County Business Patterns, 2023); Dental Economics, 15 Aug 2026 (author is a dental software developer — vendor estimate); Vida survey via Entrepreneur, 28 May 2025 (320 U.S. small-business owners/managers, self-reported). First Ring Dental does not guarantee income or patient volume. Not legal, financial, or medical advice.</p>
+    </footer>
+  </div>
+</body>
+</html>
